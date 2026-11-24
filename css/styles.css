@@ -1731,6 +1731,29 @@ body.scrolled .hero { transition: transform .1s linear; }
 .weekend-day .tile-time { margin-bottom: 4px; color: var(--maroon); }
 .weekend-day .tl-desc { max-width: 46ch; margin: 0 auto; }
 
+/* Weekend run-of-show ladder (times from the family's tentative timeline) */
+.day-run { list-style: none; margin: var(--s3) auto 0; padding: 0; max-width: 54ch; text-align: left; }
+.day-run li {
+  display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: baseline;
+  padding: 9px 0; border-top: 1px solid rgba(150, 122, 82, 0.28);
+  color: var(--ink-soft); font-size: 15.5px; line-height: 1.55;
+}
+.day-run li:first-child { border-top: 0; padding-top: 2px; }
+.day-run-time {
+  font-family: var(--font-body); font-size: 12px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--maroon-deep);
+  text-align: right;
+}
+.day-run em { font-style: normal; color: var(--ink); font-weight: 600; }
+@media (max-width: 560px) {
+  .day-run li { grid-template-columns: 58px 1fr; gap: 10px; font-size: 15px; padding: 8px 0; }
+  .day-run-time { font-size: 11px; letter-spacing: .08em; text-align: left; }
+}
+.weekend-note {
+  max-width: 46ch; margin: var(--s4) auto 0; font-size: 13.5px;
+  font-style: italic; color: var(--ink-soft); opacity: .85;
+}
+
 /* Scroll effects */
 @media (min-width: 761px) {
   /* Subtle parallax on photo tiles: image drifts as you scroll */
