@@ -1,431 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<meta name="theme-color" content="#4a6f5c">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="favicon-64.png" sizes="64x64">
-<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="192x192">
-
-
-<title>Your Invitation — Keshava & Cayla</title>
-<meta name="description" content="Open your invitation from Keshava and Cayla.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Parisienne&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keshava &amp; Cayla — our wedding site has moved</title>
+<meta name="description" content="Our wedding website now lives on Joy. You will be taken there automatically.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://withjoy.com/keshava-and-cayla/">
+<meta property="og:title" content="Keshava &amp; Cayla — December 11, 2027">
+<meta property="og:description" content="Our wedding website now lives on Joy — schedule, travel, where to stay, FAQs and RSVP.">
+<meta property="og:url" content="https://withjoy.com/keshava-and-cayla/">
+<meta property="og:type" content="website">
+<meta http-equiv="refresh" content="4; url=https://withjoy.com/keshava-and-cayla/">
+<link rel="icon" href="favicon-64.png">
 <style>
   :root {
-    --paper: #fcf8ef;
-    --paper-deep: #f1e7d5;
-    --ink: #2a2317;
-    --ink-soft: #6c6248;
-    --maroon-deep: #37513f;   /* Round 53: replaced the old burgundy --red */
-    --gold: #b3a07c;
+    --ink: #2c3a33;
+    --ink-soft: #5d6f65;
+    --line: #c9d3cb;
+    --sage: #4a6f5c;
+    --paper: #f7f5f0;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  /* ---------- Living background (the 'full-screen looping video' feel) ---------- */
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
   body {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    background:
-      radial-gradient(ellipse at 20% 15%, rgba(255,235,184,.18), transparent 45%),
-      radial-gradient(ellipse at 80% 85%, rgba(179,160,124,.10), transparent 50%),
-      radial-gradient(ellipse at 65% 25%, rgba(74,111,92,.08), transparent 45%),
-      linear-gradient(180deg, #e4d9c3 0%, #d9c9a8 100%);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
-    animation: bg-breathe 9s ease-in-out infinite;
-    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    overflow-x: hidden;
-  }
-  @keyframes bg-breathe {
-    0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0; }
-    50% { background-position: -2% -1%, 2% 1%, -1% 2%, 0 0; }
-  }
-  /* Warm candle-flicker overlay — subtle light variation like a flame */
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background: radial-gradient(circle at 50% 45%, rgba(255,240,200,.10), transparent 60%);
-    animation: flicker 3.2s ease-in-out infinite;
-  }
-  @keyframes flicker {
-    0%, 100% { opacity: .35; transform: scale(1); }
-    25% { opacity: .55; transform: scale(1.03); }
-    60% { opacity: .28; transform: scale(.98); }
-    80% { opacity: .5; transform: scale(1.02); }
-  }
-  .stage { position: relative; z-index: 1; text-align: center; width: 100%; max-width: 720px; }
-  html, body { overflow-x: hidden; max-width: 100%; }
-  .env-stage { max-width: 94vw; }
-  .envelope { max-width: 100%; height: auto; }
-  @media (prefers-reduced-motion: reduce) {
-    body, body::before { animation: none !important; }
-  }
-
-  /* ACT 1 — ARRIVAL: kicker + names fade in, envelope drops with spring */
-  .top-kicker {
-    opacity: 0;
-    animation: fade-in 1s ease-out .3s both;
-    font-size: 13px; letter-spacing: 7px; color: var(--maroon-deep); text-transform: uppercase;
-  }
-  .top-names {
-    opacity: 0;
-    animation: fade-in 1s ease-out .5s both;
-    font-family: 'Great Vibes', cursive; font-size: 34px; color: var(--ink); margin-top: 6px;
-  }
-  .top-names .amp { color: var(--maroon-deep); font-size: 22px; }
-  @keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-  /* Envelope drop-in: falls from above, bounces on the table */
-  @keyframes env-drop {
-    0% { transform: translateY(-120vh); opacity: 0; }
-    55% { transform: translateY(0); opacity: 1; }
-    70% { transform: translateY(-34px); }
-    82% { transform: translateY(0); }
-    90% { transform: translateY(-12px); }
-    100% { transform: translateY(0); }
-  }
-  .env-stage {
-    display: flex; justify-content: center;
-    position: relative;
-    width: 100%;
-    margin: 30px auto 0;
-    cursor: pointer;
-    perspective: 1400px;
-    perspective-origin: 50% 30%;
-  }
-  /* Inner wrapper carries the drop animation so the flex container
-     itself never transforms (prevents mobile off-center rendering) */
-  .env-drop-wrap {
-    width: 100%;
-    display: flex; justify-content: center;
-    animation: env-drop 1.15s cubic-bezier(.22,1,.36,1) .8s both;
-  }
-  .env-shadow {
-    position: absolute; left: 50%; top: auto; bottom: -14px;
-    width: 88%; height: 34px;
-    background: radial-gradient(ellipse, rgba(40,25,10,.38), rgba(40,25,10,0) 70%);
-    filter: blur(6px);
-    z-index: 0;
-    transform: translateX(-50%);
-    transition: opacity .6s;
-    animation: shadow-settle 1.2s ease-out .8s both;
-  }
-  @keyframes shadow-settle {
-    0% { opacity: 0; transform: translateX(-50%) scale(.4); }
-    55% { opacity: 1; transform: translateX(-50%) scale(1.15); }
-    75% { transform: translateX(-50%) scale(.95); }
-    100% { opacity: 1; transform: translateX(-50%) scale(1); }
-  }
-
-  .envelope {
-    flex-shrink: 0;
-    width: min(460px, 94vw);
-    display: block;
-    transform-style: preserve-3d;
-    transition: transform .3s ease;
-    z-index: 1;
-  }
-  .env-stage:hover .envelope { transform: translateY(-5px); }
-
-  /* Wax seal glint — sparkle passes over it */
-  @keyframes seal-glint {
-    0%, 55% { opacity: 0; }
-    60% { opacity: 1; }
-    75% { opacity: 0; }
-    100% { opacity: 0; }
-  }
-  #seal-glint {
-    opacity: 0;
-    animation: seal-glint 2.8s ease-in-out 2.2s infinite;
-  }
-
-  /* The flap lifts in 3D */
-  #flap {
-    transform-origin: 230px 12px;
-    transition: transform .85s cubic-bezier(.55,-0.15,.35,1.25);
-  }
-  .env-stage.open #flap { transform: rotateX(-150deg); }
-
-  /* Light spill — warm glow from the opened envelope (ACT 2) */
-  #light-beam {
-    opacity: 0;
-    transition: opacity .5s ease .25s;
-  }
-  .env-stage.open #light-beam { opacity: 1; }
-
-  /* The card rises out */
-  #card {
-    transition: transform .9s cubic-bezier(.5,-0.08,.3,1.3);
-  }
-  .env-stage.open #card { transform: translateY(-92px); }
-  .env-stage.open { cursor: default; }
-  .env-stage.open .env-shadow { opacity: .4; }
-
-  /* Petals rising after open — FULL SCENE, fixed overlay over everything */
-  .petals {
-    position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 50;
-  }
-  .petal {
-    position: absolute; bottom: -18px;
-    border-radius: 60% 40% 55% 45%;
-    opacity: 0;
-    animation: petal-rise linear infinite;
-  }
-  @keyframes petal-rise {
-    0% { transform: translateY(0) translateX(0) rotate(0); opacity: 0; }
-    10% { opacity: .55; }
-    90% { opacity: .4; }
-    100% { transform: translateY(-105vh) translateX(30px) rotate(320deg); opacity: 0; }
-  }
-  .stage.opened .petals .petal { animation-play-state: running; }
-
-  /* ---------- Invitation card (ACT 3 — staggered reveal) ---------- */
-  .invitation {
-    display: none;
-    margin: 30px auto 0;
-    max-width: 600px;
+    padding: 2rem 1.25rem;
     background: var(--paper);
-    background-image:
-      repeating-linear-gradient(45deg, rgba(120,90,40,.015) 0 2px, transparent 2px 4px),
-      radial-gradient(ellipse at 15% 8%, rgba(179,160,124,.07), transparent 45%),
-      radial-gradient(ellipse at 88% 92%, rgba(74,111,92,.06), transparent 50%),
-      linear-gradient(180deg, #fefaf0 0%, var(--paper) 55%, var(--paper-deep) 100%);
-    border: 1px solid rgba(179,160,124,.4);
-    border-radius: 4px;
-    padding: 34px 30px 26px;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
     text-align: center;
-    box-shadow: 0 30px 60px rgba(40,25,10,.35);
-    position: relative;
   }
-  .invitation.visible { display: block; animation: card-in .7s cubic-bezier(.5,-0.1,.3,1.3) both; }
-  @keyframes card-in { from { opacity: 0; transform: translateY(-34px) scale(.97); } to { opacity: 1; transform: none; } }
-  /* Staggered inner elements */
-  .invitation .stagger { opacity: 0; transform: translateY(14px); }
-  .invitation.visible .stagger { animation: fade-up .6s ease-out both; }
-  .invitation.visible .st1 { animation-delay: .35s; }
-  .invitation.visible .st2 { animation-delay: .55s; }
-  .invitation.visible .st3 { animation-delay: .75s; }
-  .invitation.visible .st4 { animation-delay: .95s; }
-  .invitation.visible .st5 { animation-delay: 1.15s; }
-  .invitation.visible .st6 { animation-delay: 1.35s; }
-  @keyframes fade-up { to { opacity: 1; transform: none; } }
-
-  .orn-band { font-size: 15px; color: var(--gold); letter-spacing: 6px; margin-bottom: 14px; }
-  .inv-kicker { font-size: 12px; letter-spacing: 5px; color: var(--maroon-deep); text-transform: uppercase; margin-bottom: 10px; }
-  .inv-names { font-family: 'Great Vibes', cursive; font-size: 44px; line-height: 1.2; color: var(--ink); margin-bottom: 6px; }
-  .inv-names .amp { color: var(--maroon-deep); font-size: 26px; }
-  .inv-request { font-style: italic; font-size: 17px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 16px; }
-  .inv-date { font-size: 62px; font-weight: 600; line-height: 1; color: var(--gold); text-shadow: 0 0 2px rgba(179,160,124,.35), 0 1px 1px rgba(255,255,255,.6), 0 -1px 1px rgba(120,95,50,.3); margin: 10px 0 4px; }
-  .inv-month { font-size: 18px; letter-spacing: 8px; color: var(--gold); text-transform: uppercase; margin-bottom: 14px; }
-  .inv-venue { font-family: 'Parisienne', cursive; font-size: 22px; color: var(--ink-soft); margin-bottom: 18px; }
-  .inv-cta {
-    display: inline-block; margin-top: 8px; padding: 15px 44px;
-    background: var(--ink); border: 1px solid var(--gold); border-radius: 999px;  /* Round 53: ink pill button */
-    font-family: 'Great Vibes', cursive; font-size: 23px; color: #f9f0dc;
-    text-decoration: none; text-shadow: 0 1px 1px rgba(28,23,18,.4);
-    transition: transform .2s, box-shadow .2s;
-    animation: cta-pulse 2.2s ease-in-out 2s infinite;
+  main { max-width: 34rem; }
+  .rule { width: 4rem; height: 1px; margin: 0 auto 1.75rem; background: var(--line); }
+  h1 { margin: 0 0 .35rem; font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 400; }
+  .date {
+    margin: 0 0 1.75rem;
+    font-size: .82rem;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
-  @keyframes cta-pulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 4px 14px rgba(42,35,23,.25); }
-    50% { transform: scale(1.04); box-shadow: 0 8px 24px rgba(42,35,23,.4); }
+  p {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   }
-  .inv-cta:hover { transform: scale(1.06) translateY(-2px); }
-  .inv-note { font-family: 'Parisienne', cursive; font-size: 20px; color: var(--ink-soft); margin-top: 14px; }
-  .inv-dress { font-family: 'Parisienne', cursive; font-size: 19px; color: var(--ink-soft); margin-top: 12px; }
-  .inv-flourish { font-size: 16px; color: var(--gold); letter-spacing: 10px; margin-top: 16px; }
-
-  .hint {
-    margin-top: 14px; font-family: 'Outfit', sans-serif; font-size: 13px;
-    letter-spacing: 2px; color: var(--ink-soft); text-transform: uppercase;
-    opacity: 0; animation: fade-in 1s ease-out 2s both;
+  a.go {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: .85rem 2rem;
+    border: 1px solid var(--sage);
+    color: var(--sage);
+    text-decoration: none;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
   }
-  .hint.hidden { visibility: hidden; }
-  .back-link { display: inline-block; margin-top: 22px; font-family: 'Outfit', sans-serif; font-size: 13px; color: var(--ink-soft); text-decoration: underline; }
-
-  /* Kinetic words (Seedance/Apple-style) */
-  .kinetic-words { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 60; }
-  .kw { position: absolute; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; color: rgba(28,23,18,.05); white-space: nowrap; animation: kw-drift linear infinite; }
-  .kw-1 { top: 10%; font-size: 64px; animation-duration: 24s; left: -20%; }
-  .kw-2 { top: 30%; font-size: 40px; animation-duration: 18s; left: -12%; color: rgba(74,111,92,.06); }
-  .kw-3 { top: 55%; font-size: 80px; animation-duration: 28s; left: -25%; }
-  .kw-4 { top: 75%; font-size: 36px; animation-duration: 20s; left: -15%; color: rgba(179,160,124,.06); }
-  .kw-5 { top: 88%; font-size: 52px; animation-duration: 32s; left: -30%; }
-  @keyframes kw-drift { from { transform: translateX(0); } to { transform: translateX(calc(100vw + 40%)); } }
-  @media (prefers-reduced-motion: reduce) { .kw { animation: none; display: none; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .env-stage, .env-shadow, #flap, #card, .invitation, .petal, #seal-glint, #light-beam, .inv-cta { animation: none !important; transition: none !important; }
-    .top-kicker, .top-names, .hint { animation: fade-in .3s both; }
+  a.go:hover, a.go:focus { background: var(--sage); color: var(--paper); }
+  .note {
+    margin-top: 2.25rem;
+    font-size: .78rem;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   }
 </style>
-<link rel="manifest" href="site.webmanifest">
 </head>
 <body>
-  <div class="stage" id="stage">
-    <!-- Kinetic words drifting across (Seedance/Apple-style) -->
-    <div class="kinetic-words" aria-hidden="true">
-      <span class="kw kw-1">Keshava</span>
-      <span class="kw kw-2">&amp;</span>
-      <span class="kw kw-3">Cayla</span>
-      <span class="kw kw-4">An Invitation</span>
-      <span class="kw kw-5">Keshava &amp; Cayla</span>
-    </div>
-    <div class="top-kicker">An invitation awaits</div>
-    <div class="top-names">Keshava <span class="amp">&amp;</span> Cayla</div>
-
-    <div class="env-drop-wrap">
-      <div class="env-stage" id="env" role="button" tabindex="0" aria-label="Open your invitation">
-        <div class="env-shadow"></div>
-        <svg class="envelope" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="gBack" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e3cda1"/><stop offset="1" stop-color="#c9a86a"/>
-          </linearGradient>
-          <linearGradient id="gPocketL" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#d8b87e"/><stop offset="1" stop-color="#b8935a"/>
-          </linearGradient>
-          <linearGradient id="gPocketR" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#d8b87e"/><stop offset="1" stop-color="#b8935a"/>
-          </linearGradient>
-          <linearGradient id="gBottom" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#c9a86a"/><stop offset="1" stop-color="#a8843f"/>
-          </linearGradient>
-          <linearGradient id="gFlap" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#e9d7ae"/><stop offset="1" stop-color="#d0ad6f"/>
-          </linearGradient>
-          <linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fcf8ef"/><stop offset="1" stop-color="#f1e7d5"/>
-          </linearGradient>
-          <radialGradient id="gSeal" cx="0.35" cy="0.3" r="0.9">
-            <stop offset="0" stop-color="#4a6f5c"/><stop offset="1" stop-color="#2f4a3c"/>
-          </radialGradient>
-          <radialGradient id="gLight" cx="0.5" cy="0.2" r="0.8">
-            <stop offset="0" stop-color="#ffe9b8" stop-opacity=".85"/>
-            <stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="grain" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="n"/>
-            <feColorMatrix in="n" type="saturate" values="0"/>
-            <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
-            <feBlend in="SourceGraphic" mode="multiply"/>
-          </filter>
-          <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#28190a" flood-opacity="0.4"/>
-          </filter>
-        </defs>
-
-        <!-- LIGHT BEAM (ACT 2 — spills out when opened) -->
-        <ellipse id="light-beam" cx="230" cy="60" rx="210" ry="120" fill="url(#gLight)"/>
-
-        <!-- BACK PANEL -->
-        <rect width="460" height="300" rx="10" fill="url(#gBack)" filter="url(#grain)"/>
-
-        <!-- LEFT POCKET FOLD -->
-        <polygon points="0,0 230,155 0,300" fill="url(#gPocketL)" filter="url(#grain)"/>
-        <polygon points="0,0 230,155 0,170" fill="rgba(120,80,30,.14)"/>
-
-        <!-- RIGHT POCKET FOLD -->
-        <polygon points="460,0 230,155 460,300" fill="url(#gPocketR)" filter="url(#grain)"/>
-        <polygon points="460,0 230,155 460,170" fill="rgba(120,80,30,.14)"/>
-
-        <!-- BOTTOM FOLD -->
-        <polygon points="0,300 230,155 460,300" fill="url(#gBottom)" filter="url(#grain)"/>
-        <polygon points="230,155 460,300 230,300" fill="rgba(90,55,15,.16)"/>
-
-        <!-- THE CARD -->
-        <g id="card" filter="url(#softShadow)">
-          <rect x="52" y="150" width="356" height="150" rx="4" fill="url(#gCard)" filter="url(#grain)"/>
-          <rect x="52" y="150" width="356" height="150" rx="4" fill="none" stroke="rgba(179,160,124,.4)" stroke-width="1"/>
-          <text x="230" y="205" text-anchor="middle" font-family="Parisienne, cursive" font-size="24" fill="#37513f">Keshava &amp; Cayla</text>
-          <text x="230" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="15" letter-spacing="3" fill="#b3a07c">SAVE THE DATE</text>
-          <text x="230" y="266" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#6c6248">December 11, 2027</text>
-        </g>
-
-        <!-- FRONT BAND -->
-        <rect x="0" y="120" width="460" height="35" fill="rgba(201,168,106,.18)"/>
-
-        <!-- FLAP + WAX SEAL -->
-        <g id="flap" filter="url(#softShadow)">
-          <polygon points="0,0 230,150 460,0" fill="url(#gFlap)" filter="url(#grain)"/>
-          <polygon points="0,0 230,150 460,0" fill="none" stroke="rgba(255,245,220,.4)" stroke-width="1.5"/>
-          <circle cx="230" cy="143" r="26" fill="url(#gSeal)" stroke="#b3a07c" stroke-width="2" filter="url(#softShadow)"/>
-          <text x="230" y="150" text-anchor="middle" font-family="Great Vibes, cursive" font-size="20" fill="#f5ecd8">K&amp;C</text>
-          <!-- glint sparkle on the seal -->
-          <path id="seal-glint" d="M230 120 L233 138 L251 141 L233 144 L230 162 L227 144 L209 141 L227 138 Z" fill="#ffe9b8" opacity=".9"/>
-        </g>
-      </svg>
-      <div class="hint" id="hint">&#8595; click to open</div>
-    </div>
-    </div><!-- /env-drop-wrap -->
-
-    <!-- Petals: full-scene fixed overlay (ACT 4) -->
-    <div class="petals" id="petals" aria-hidden="true"></div>
-
-    <!-- Invitation card (ACT 3) -->
-    <div class="invitation" id="invitation">
-      <div class="stagger st1 orn-band">&#10087; &#10086; &#10087; &#10086; &#10087;</div>
-      <div class="stagger st2 inv-kicker">Together with their families</div>
-      <div class="stagger st3 inv-names">Keshava <span class="amp">&amp;</span> Cayla</div>
-      <div class="stagger st4 inv-request">request the honour of your presence<br>at the celebration of their marriage</div>
-      <div class="stagger st4 inv-date">11</div>
-      <div class="stagger st4 inv-month">December 2027</div>
-      <div class="stagger st5 inv-venue">Ceremony at 10:30 AM &middot; Briscoe Manor &middot; Richmond, TX</div>
-      <div class="stagger st5 inv-note">kindly reply on our website &rarr;</div>
-      <picture><source srcset="images/invite-couple-800.webp" type="image/webp"><img src="images/invite-couple-800.jpg" alt="Keshava and Cayla" loading="lazy" decoding="async" width="800" height="600" style="width:100%;max-width:420px;border-radius:18px;margin:18px auto 8px;display:block;object-fit:cover;"></picture>
-      <div class="stagger st6"><a class="inv-cta" href="index.html#rsvp">RSVP Now</a></div>
-      <div class="stagger st6 inv-dress">Festive Indian or formal &mdash; colours welcome</div>
-      <div class="stagger st6 inv-flourish">&#10087; &#10086; &#10087;</div>
-    </div>
-
-    <a class="back-link" href="index.html">&#8592; visit the full wedding website</a>
-  </div>
-
+<main>
+  <div class="rule"></div>
+  <h1>Keshava &amp; Cayla</h1>
+  <p class="date">December 11, 2027</p>
+  <p>Our website has moved to <strong>Joy</strong> — with the schedule, travel, where to stay, FAQs and RSVP.</p>
+  <p>Taking you there now. If nothing happens in a few seconds, use the button below.</p>
+  <a class="go" href="https://withjoy.com/keshava-and-cayla/">Go to our Joy site</a>
+  <p class="note">Please RSVP on the Joy site — the RSVP form on this old page is closed.</p>
+</main>
 <script>
-  (function(){
-    var env = document.getElementById('env');
-    var stage = document.getElementById('stage');
-    var inv = document.getElementById('invitation');
-    var hint = document.getElementById('hint');
-
-    // Spawn petals (ACT 4 — only animate after open)
-    var PETAL_COLORS = ['rgba(179,160,124,.5)','rgba(74,111,92,.38)','rgba(227,213,180,.4)','rgba(42,35,23,.22)'];
-    var i, petal;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (i = 0; i < 16; i++) {
-        petal = document.createElement('span');
-        petal.className = 'petal';
-        var size = 5 + Math.random() * 9;
-        petal.style.cssText =
-          'left:' + (Math.random() * 100) + '%;' +
-          'width:' + size + 'px;height:' + (size * 1.25) + 'px;' +
-          'background:' + PETAL_COLORS[i % PETAL_COLORS.length] + ';' +
-          'animation-duration:' + (10 + Math.random() * 14) + 's;' +
-          'animation-delay:' + (Math.random() * 12) + 's;' +
-          'animation-play-state:paused;';
-        document.getElementById('petals').appendChild(petal);
-      }
-    }
-
-    function openIt(){
-      if (env.classList.contains('open')) return;
-      env.classList.add('open');
-      stage.classList.add('opened');
-      hint.classList.add('hidden');
-      var petals = document.querySelectorAll('.petal');
-      for (i = 0; i < petals.length; i++) petals[i].style.animationPlayState = 'running';
-      setTimeout(function(){
-        inv.classList.add('visible');
-        inv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 800);
-    }
-    env.addEventListener('click', openIt);
-    env.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); } });
+  (function () {
+    var dest = "https://withjoy.com/keshava-and-cayla/";
+    try {
+      if (location.hostname === "5gv4mwqjmf-max.github.io") { location.replace(dest); }
+    } catch (e) {}
   })();
 </script>
 </body>

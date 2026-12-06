@@ -1,6 +1,13 @@
 # Keshava & Cayla — Fusion Wedding Project
 
+> **RETIRED (6 Dec 2026).** The wedding website now lives on Joy:
+> **https://withjoy.com/keshava-and-cayla/** — schedule, travel, stays, FAQ and
+> RSVP all move there. This repo's `index.html` is now a single redirect page;
+> the full hand-built site remains in git history (`9371acf`) and in the local
+> archive bundle at `~/archive/wedding-website/`. Do not add content here.
+
 **Saturday, December 11 2027 · Briscoe Manor, Richmond TX.**
+
 
 A complete digital suite for a one-day Indian + Western fusion wedding:
 **email invitations** (Save-the-Date + formal Invitation) that link to a
